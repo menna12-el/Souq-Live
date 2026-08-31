@@ -8,6 +8,7 @@ on:
 
 jobs:
   build_and_test:
+    name: Flutter Analyze, Test & Flavor Verification
     runs-on: ubuntu-latest
 
     steps:
@@ -15,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java 17
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -23,8 +24,12 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.6'
+          flutter-version: '3.41.2'
           channel: 'stable'
+          cache: true
+
+      - name: Verify Flutter Version
+        run: flutter --version
 
       - name: Install Dependencies
         run: flutter pub get
@@ -34,3 +39,12 @@ jobs:
 
       - name: Run Tests
         run: flutter test
+
+      - name: Build Cashier Flavor APK (Debug)
+        run: flutter build apk --debug --flavor cashier -t lib/main_cashier.dart
+
+      - name: Build Warehouse Flavor APK (Debug)
+        run: flutter build apk --debug --flavor warehouse -t lib/main_warehouse.dart
+
+      - name: Build Owner Flavor APK (Debug)
+        run: flutter build apk --debug --flavor owner -t lib/main_owner.dart
