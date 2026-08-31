@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "1078218980189",
+    "project_id": "souq-live",
+    "storage_bucket": "souq-live.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078218980189:android:b83a31e15181d645bc86b4",
+        "android_client_info": {
+          "package_name": "com.souqlive.cashier"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKYTXUe8BuCb0pYUEen4S00PwY2s0Zfco"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078218980189:android:a72ed2920ef018c6bc86b4",
+        "android_client_info": {
+          "package_name": "com.souqlive.owner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKYTXUe8BuCb0pYUEen4S00PwY2s0Zfco"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078218980189:android:314d7c40c14ced6cbc86b4",
+        "android_client_info": {
+          "package_name": "com.souqlive.warehouse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKYTXUe8BuCb0pYUEen4S00PwY2s0Zfco"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

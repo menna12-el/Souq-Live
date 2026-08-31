@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && getUserData().role == role;
+    }
+
+    function isActive() {
+      return isAuthenticated() && getUserData().isActive == true;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      // Any authenticated user can read profiles (e.g. to fetch cashier names in reports)
+      allow read: if isAuthenticated();
+      // Users can write/update their own profile during registration, owner can do anything
+      allow create, update: if isAuthenticated() && (request.auth.uid == userId || hasRole('owner'));
+      allow delete: if false;
+    }
+
+    // Products Collection
+    match /products/{productId} {
+      allow read: if isAuthenticated();
+      // Only warehouse or owner can create new products
+      allow create: if isAuthenticated() && (hasRole('warehouse') || hasRole('owner')) && isActive();
+      // Warehouse/Owner can update any field. Cashier can ONLY update stock and updatedAt fields during checkout transaction.
+      allow update: if isAuthenticated() && (
+        hasRole('warehouse') || 
+        hasRole('owner') || 
+        (hasRole('cashier') && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'updatedAt']))
+      ) && isActive();
+      allow delete: if false; // Products are never deleted to preserve audit trails
+    }
+
+    // Sales Collection
+    match /sales/{saleId} {
+      allow read: if isAuthenticated();
+      // Cashiers and Owner can submit sales
+      allow create: if isAuthenticated() && (hasRole('cashier') || hasRole('owner')) && isActive();
+      // Sales are write-once, immutable
+      allow update, delete: if false;
+    }
+
+    // Expenses Collection
+    match /expenses/{expenseId} {
+      // Only owner can view and record expenses
+      allow read, create: if isAuthenticated() && hasRole('owner') && isActive();
+      allow update, delete: if false;
+    }
+
+    // Daily Summaries Collection
+    match /dailySummaries/{dateKey} {
+      // Only owner can view summaries
+      allow read: if isAuthenticated() && hasRole('owner') && isActive();
+      // Server-side only! Clients cannot write directly.
+      allow write: if false;
+    }
+
+    // Rebuild Requests Collection
+    match /rebuildRequests/{requestId} {
+      // Only owner can submit and view rebuild requests
+      allow read, create: if isAuthenticated() && hasRole('owner') && isActive();
+      allow update, delete: if false;
+    }
+
+    // Stock Entries Collection
+    match /stockEntries/{entryId} {
+      allow read: if isAuthenticated();
+      // Only warehouse or owner can create entries
+      allow create: if isAuthenticated() && (hasRole('warehouse') || hasRole('owner')) && isActive();
+      allow update, delete: if false;
+    }
+
+    // Stock Take Results Collection
+    match /stockTakeResults/{resultId} {
+      allow read: if isAuthenticated();
+      // Only warehouse or owner can record stock take results
+      allow create: if isAuthenticated() && (hasRole('warehouse') || hasRole('owner')) && isActive();
+      allow update, delete: if false;
+    }
+  }
+}

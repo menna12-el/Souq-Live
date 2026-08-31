@@ -1,0 +1,74 @@
+name: souq_live_app
+description: "Souq Live - Real-Time Supermarket Management System"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^3.12.1
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+
+  # State Management & DI
+  provider: ^6.1.2
+  get_it: ^8.0.3
+
+  # Utilities
+  equatable: ^2.0.7
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  collection: ^1.19.1
+
+  # Barcode Scanning
+  mobile_scanner: ^4.0.1
+
+  # Charts
+  fl_chart: ^0.70.2
+
+  # Sharing & Deep Linking
+  share_plus: ^10.1.4
+  app_links: ^6.3.2
+
+  # Connectivity
+  connectivity_plus: ^6.1.4
+
+  # Biometric Auth
+  local_auth: ^2.3.0
+
+  # UI Enhancement
+  shimmer: ^3.0.0
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mockito: ^5.4.5
+  build_runner: ^2.4.15
+  fake_cloud_firestore: ^3.1.0
+  flutter_native_splash: ^2.4.4
+
+flutter_native_splash:
+  color: "#0F203C"
+  image: assets/images/logo.png
+  color_dark: "#0A121E"
+  image_dark: assets/images/logo.png
+  android_12:
+    image: assets/images/logo.png
+    icon_background_color: "#0F203C"
+    color_dark: "#0A121E"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/lang/
+    - assets/images/
