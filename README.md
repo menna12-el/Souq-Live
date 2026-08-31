@@ -8,7 +8,7 @@
 
 ---
 
-## 📱 Three Specialized App Flavors
+##  Three Specialized App Flavors
 
 ### 1. Cashier (`--flavor cashier`)
 - **Fast POS Checkout**: Real-time barcode scanning via device camera and name/code search.
@@ -38,7 +38,7 @@
 
 ---
 
-## 🌟 Core Features & Technical Highlights
+##  Core Features & Technical Highlights
 
 - **Clean Architecture**: Clear separation of concerns into `Core`, `Domain` (Entities & Repository contracts), `Data` (Models & Firestore implementations), and `Features` (Presentation & Providers).
 - **Complete Number & Currency Localization**:
@@ -68,7 +68,7 @@
 
 ---
 
-## 🚀 How to Run & Build
+##  How to Run & Build
 
 ### Prerequisites
 - Flutter SDK `^3.11.0` or higher
@@ -109,11 +109,12 @@ flutter build apk --debug --flavor warehouse -t lib/main_warehouse.dart
 
 # Owner Debug APK
 flutter build apk --debug --flavor owner -t lib/main_owner.dart
+
 ```
 
 ---
 
-## 🧪 Testing & Code Quality
+##  Testing & Code Quality
 
 ```bash
 # Run static analysis
@@ -125,5 +126,5 @@ flutter test
 
 ---
 
-## 📄 License
+##  License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
